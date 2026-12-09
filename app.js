@@ -180,13 +180,13 @@ function rsvp(c){
     radio.checked = canal === seleccionado;
     radio.addEventListener('change', function () {
       seleccionado = canal;
-      enviar.textContent = canal.texto;
+      enviar.textContent = canal.id === 'email' ? 'Enviar Confirmación' : canal.texto;
       estadoEnvio.hidden = true;
     });
     label.append(radio, canal.texto);
     selector.appendChild(label);
   });
-  if (seleccionado) enviar.textContent = seleccionado.texto;
+  if (seleccionado) enviar.textContent = seleccionado.id === 'email' ? 'Enviar Confirmación' : seleccionado.texto;
   toggle.hidden = canales.length < 2;
   document.getElementById('canales').hidden = !canales.length;
   document.getElementById('sin-canal').hidden = !!canales.length;
