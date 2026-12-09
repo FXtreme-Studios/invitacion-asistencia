@@ -19,6 +19,7 @@
     "textoBoton": "Confirmar asistencia",
     "fechaLimite": "Les pedimos confirmar antes del 15 de marzo",
     "canal": "whatsapp",
+    "textoEmail": "Enviar confirmación vía web",
     "whatsapp": "5491100000000",
     "email": "05203420851a5f697411763485c6d8fb",
     "maxAsistentes": 12,
