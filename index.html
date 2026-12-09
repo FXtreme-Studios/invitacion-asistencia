@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro casamiento</title>
+<meta name="description" content="Invitación de casamiento con fecha, ubicación y confirmación de asistencia">
+<meta property="og:title" content="Nuestro casamiento">
+<meta property="og:description" content="Invitación de casamiento con fecha, ubicación y confirmación de asistencia">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./favicon.ico?v=2" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/png" sizes="48x48" href="./alianzas-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css?v=11">
+</head>
+<body>
+<div class="ambiente" aria-hidden="true"><span></span><span></span></div>
+<canvas id="particulas" aria-hidden="true"></canvas>
+<button class="musica" id="musica" type="button" hidden aria-pressed="false"><span aria-hidden="true">♪</span><span id="musica-texto" data-k="musica.botonActivar"></span></button>
+
+<main id="app" class="cargando">
+  <section class="portada">
+    <div class="separador-portada separador-portada--superior" aria-hidden="true"><svg class="ornamento" viewBox="96 0 48 24" aria-hidden="true"><path d="M120 3c-6 6-6 12 0 18 6-6 6-12 0-18z" /><circle cx="106" cy="12" r="2"/><circle cx="134" cy="12" r="2"/></svg></div>
+    <div class="dedicatoria">
+    <p class="encabezado" data-k="encabezado"></p>
+    <h1 class="nombres">
+      <span data-k="novios.nombre1"></span>
+      <span class="conector" data-k="novios.conector"></span>
+      <span data-k="novios.nombre2"></span>
+    </h1>
+    <svg class="ornamento" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12h96M144 12h96" /><path d="M120 3c-6 6-6 12 0 18 6-6 6-12 0-18z" /><circle cx="106" cy="12" r="2"/><circle cx="134" cy="12" r="2"/></svg>
+    </div>
+    <div class="convite">
+    <p class="fecha" data-k="evento.fechaTexto"></p>
+    <p class="hora" data-k="evento.horaTexto"></p>
+    <div class="cuenta" id="cuenta" hidden>
+      <div><b id="cd-d">0</b><small>días</small></div>
+      <div><b id="cd-h">0</b><small>horas</small></div>
+      <div><b id="cd-m">0</b><small>min</small></div>
+    </div>
+    <button class="btn-rsvp" id="abrir-rsvp" type="button" data-k="confirmacion.textoBoton"></button>
+    <p class="limite" data-k="confirmacion.fechaLimite"></p>
+    </div>
+    <div class="separador-portada separador-portada--inferior" aria-hidden="true"><svg class="ornamento" viewBox="96 0 48 24" aria-hidden="true"><path d="M120 3c-6 6-6 12 0 18 6-6 6-12 0-18z" /><circle cx="106" cy="12" r="2"/><circle cx="134" cy="12" r="2"/></svg></div>
+    <a href="#ubicacion" class="enlace-detalles">Detalles
+      <svg viewBox="0 0 16 10" aria-hidden="true" focusable="false">
+        <path d="m2 2 6 6 6-6"/>
+      </svg>
+    </a>
+  </section>
+
+  <section class="detalle">
+    <p class="frase" data-k="frase"></p>
+    <div id="ubicacion" class="lugar" tabindex="-1">
+      <h2>Dónde</h2>
+      <p class="lugar-nombre" data-k="evento.lugar"></p>
+      <p class="direccion" data-k="evento.direccion"></p>
+      <p class="vestimenta"><span>Vestimenta</span> <em data-k="evento.vestimenta"></em></p>
+      <a id="mapa-link" hidden target="_blank" rel="noopener">Cómo llegar →</a>
+    </div>
+    <figure class="mapa">
+      <div class="mapa-marco"><div id="mapa"></div></div>
+      <figcaption><small class="mapa-creditos" data-k="evento.mapaCredito"></small></figcaption>
+    </figure>
+  </section>
+
+  <footer>
+    <svg class="ornamento" viewBox="0 0 240 24" aria-hidden="true"><path d="M0 12h96M144 12h96" /><path d="M120 3c-6 6-6 12 0 18 6-6 6-12 0-18z" /><circle cx="106" cy="12" r="2"/><circle cx="134" cy="12" r="2"/></svg>
+    <p data-k="pie"></p>
+  </footer>
+</main>
+
+<div class="barra-rsvp"><button type="button" id="abrir-rsvp-2" data-k="confirmacion.textoBoton"></button></div>
+
+<dialog id="rsvp" aria-labelledby="titulo-rsvp">
+  <form id="form-rsvp" method="dialog">
+    <button class="cerrar" type="button" id="cerrar" aria-label="Cerrar">×</button>
+    <h2 id="titulo-rsvp">Confirmación</h2>
+    <p class="sub" data-k="confirmacion.fechaLimite"></p>
+    <label><span data-k="confirmacion.etiquetaNombre"></span>
+      <input id="f-nombre" required maxlength="120" autocomplete="name">
+    </label>
+    <div class="campo-cantidad"><label for="f-cant" data-k="confirmacion.etiquetaCantidad"></label>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Uno menos">−</button>
+        <input id="f-cant" type="number" min="1" value="1" inputmode="numeric" required>
+        <button type="button" id="mas" aria-label="Uno más">+</button>
+      </div>
+    </div>
+    <div class="canales" id="canales">
+      <button type="submit" id="enviar"></button>
+      <button class="selector-canal" id="selector-canal" type="button" aria-label="Cambiar medio de envío" aria-expanded="false" aria-controls="canal" hidden>
+        <span aria-hidden="true">▾</span>
+      </button>
+    </div>
+    <fieldset id="canal" class="opciones-canal" hidden>
+      <legend class="visualmente-oculto">Medio de envío</legend>
+    </fieldset>
+    <p id="sin-canal" hidden>Por el momento no hay un medio de confirmación disponible.</p>
+    <p class="gracias" id="gracias" role="status" hidden data-k="confirmacion.mensajeGracias"></p>
+  </form>
+</dialog>
+
+<script>
+// MODO MUESTRA: false apaga por completo la marca de agua.
+var MODO_MUESTRA = true
+var MARCA_AGUA = {
+  escala: 1,          // Escala del conjunto.
+  opacidad: 0.8,        // Transparencia del conjunto: 0 = invisible, 1 = opaco.
+  grilla: {
+    visible: true,
+    inclinacion: 65,  // Grados; las líneas perpendiculares siguen este ángulo.
+    escala: 1.3,
+    opacidad: 0.07,
+    color: "#3d3128",
+    grosor: 1,        // Píxeles.
+    separacion: 150    // Píxeles entre líneas antes de aplicar la escala.
+  },
+  texto: {
+    visible: true,
+    inclinacion: -25, // Grados, independiente de la grilla.
+    escala: 1.5,
+    opacidad: 0.13,
+    color: "#3d3128",
+    tamano: 12        // Píxeles; la leyenda se edita en evento.json.
+  }
+};
+</script>
+<script src="app.js?v=7" defer></script>
+</body>
+</html>

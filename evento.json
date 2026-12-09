@@ -1,0 +1,63 @@
+{
+  "novios": { "nombre1": "Lucía", "nombre2": "Tomás", "conector": "&" },
+  "encabezado": "Tenemos el honor de invitarlos a celebrar nuestro casamiento",
+  "frase": "Con la bendición de nuestras familias, uniremos nuestras vidas y nos encantaría compartir ese momento con ustedes.",
+  "evento": {
+    "fechaISO": "2027-04-17T19:30:00-03:00",
+    "fechaTexto": "Sábado 17 de abril de 2027",
+    "horaTexto": "19:30 hs",
+    "lugar": "Estancia Santa Elena",
+    "direccion": "Ruta 22 km 1251, Senillosa, Neuquen",
+    "lat": -39.000499,
+    "lng": -68.409762,
+    "zoomMapa": 14,
+    "mapaCredito": "© OpenFreeMap · © OpenStreetMap contributors",
+    "vestimenta": "Formal elegante",
+    "mostrarCuentaRegresiva": true
+  },
+  "confirmacion": {
+    "textoBoton": "Confirmar asistencia",
+    "fechaLimite": "Les pedimos confirmar antes del 15 de marzo",
+    "canal": "whatsapp",
+    "whatsapp": "5491100000000",
+    "email": "novios@ejemplo.com",
+    "maxAsistentes": 12,
+    "etiquetaNombre": "Nombre del invitado o grupo familiar",
+    "ejemploNombre": "Ej.: Familia Fernández",
+    "etiquetaCantidad": "Cantidad de asistentes",
+    "mensajeGracias": "¡Gracias! Se abrirá la aplicación para enviar tu confirmación."
+  },
+  "musica": {
+    "autoplay": true,
+    "archivo": "./Cant-Help-Falling-in-Love_Cello+Piano.mp3",
+    "youtube": "",
+    "volumen": 0.35,
+    "botonActivar": "Escuchar música",
+    "botonSilenciar": "Silenciar música",
+    "error": "No se pudo reproducir la música"
+  },
+  "marcaAgua": { "texto": "Material promocional. No distribuir" },
+  "pie": "Lucía & Tomás · 2027",
+  "apariencia": {
+    "tipografiaNombres": "Pinyon Script",
+    "tipografiaTitulos": "Cormorant Garamond",
+    "tipografiaTexto": "Cormorant Garamond",
+    "escalaFuente": 1,
+    "colorFondo": "#f6f1e8",
+    "colorTexto": "#3d3128",
+    "colorAcento": "#a8844c",
+    "colorBoton": "#6b4f2a",
+    "colorTextoBoton": "#fbf7ef",
+    "mapaOpacidad": 1,
+    "animacionFondo": true
+  },
+  "particulas": {
+    "cantidad": "poco",
+    "color": "#d8b57a",
+    "opacidad": 0.55,
+    "polvo": true,
+    "bokeh": true,
+    "flares": true,
+    "velocidad": "lenta"
+  }
+}
