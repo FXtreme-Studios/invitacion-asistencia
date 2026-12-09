@@ -64,7 +64,7 @@ El mapa interactivo carga al acercarse a la sección de ubicación. Usa MapLibre
 | `fechaLimite` | Texto informativo que aparece en la portada y en el formulario. El sitio permite abrir y enviar una confirmación después de esa fecha. |
 | `canal` | Canal que aparece seleccionado al iniciar, `"whatsapp"` o `"email"`. Si el preferido está vacío o no es válido, se selecciona el primero disponible. |
 | `whatsapp` | Número internacional como texto con código de país y área. Usá una cadena de dígitos, sin prefijo `+` ni separadores. Para un celular argentino, incluí `549` seguido del código de área sin `0` y del número sin `15`. Una cadena vacía deshabilita el canal. |
-| `email` | Dirección que recibe las respuestas a través de FormSubmit. Es visible en el JSON publicado. Una cadena vacía deshabilita el canal. |
+| `email` | Identificador público que entrega FormSubmit al activar el correo destinatario. También admite una dirección de correo para hacer la activación inicial. Una cadena vacía deshabilita el canal. |
 | `maxAsistentes` | Límite de asistentes por respuesta. Usá un entero positivo. El valor de respaldo es `20`. El formulario arranca en `1`. |
 | `etiquetaNombre`, `ejemploNombre` | Etiqueta y ejemplo del campo para el nombre del invitado o el grupo familiar. |
 | `etiquetaCantidad` | Etiqueta del selector de cantidad de asistentes. |
@@ -75,7 +75,7 @@ Con ambos contactos configurados, el invitado puede cambiar de canal en el formu
 
 El formulario prepara un mensaje con el nombre, la cantidad y la fecha y hora local del dispositivo del invitado. WhatsApp abre el mensaje con `wa.me` para que el invitado toque **Enviar**. El canal de correo envía esos mismos datos a FormSubmit desde la página y muestra el resultado del envío.
 
-Para activar un nuevo correo destinatario, publicá la invitación, enviá una confirmación de prueba por **Correo** y abrí el enlace de activación que FormSubmit envía a esa casilla. Después hacé una segunda prueba y verificá que llegue el mensaje con el nombre y la cantidad. Consultá la [documentación de envío desde la página](https://formsubmit.co/ajax-documentation).
+Para activar un nuevo destinatario, configurá su correo, publicá la invitación, enviá una confirmación de prueba por **Correo** y abrí el enlace de activación que FormSubmit envía a esa casilla. Sustituí el correo en `confirmacion.email` por el identificador que figura en ese mensaje. Publicá el cambio y verificá que una nueva confirmación llegue con el nombre y la cantidad. La dirección deja de aparecer en el JSON publicado, aunque puede seguir en versiones anteriores del repositorio. Consultá la [documentación de envío desde la página](https://formsubmit.co/ajax-documentation).
 
 El estado anterior a esta integración está en el commit `523a7d8d75f3ad6fe22c2590053c3cf008c85789`.
 
