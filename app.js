@@ -143,8 +143,10 @@ function mapa(ev){
 
 function rsvp(c){
   var dlg=document.getElementById('rsvp'),nombre=document.getElementById('f-nombre'),cant=document.getElementById('f-cant'),max=c.maxAsistentes||20;
+  var estadoEnvio = document.getElementById('gracias');
+  var enviandoCorreo = false;
   cant.max=max;nombre.placeholder=c.ejemploNombre||'';
-  var abrir=function(){document.getElementById('gracias').hidden=true;dlg.showModal();nombre.focus()};
+  var abrir=function(){if(!enviandoCorreo)estadoEnvio.hidden=true;dlg.showModal();nombre.focus()};
   document.getElementById('abrir-rsvp').onclick=abrir;document.getElementById('abrir-rsvp-2').onclick=abrir;
   document.getElementById('cerrar').onclick=function(){dlg.close()};
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
@@ -179,7 +181,7 @@ function rsvp(c){
     radio.addEventListener('change', function () {
       seleccionado = canal;
       enviar.textContent = canal.texto;
-      document.getElementById('gracias').hidden = true;
+      estadoEnvio.hidden = true;
     });
     label.append(radio, canal.texto);
     selector.appendChild(label);
@@ -207,20 +209,52 @@ function rsvp(c){
   });
   dlg.addEventListener('close', function () { desplegar(false); });
   nombre.addEventListener('input', function () { nombre.setCustomValidity(''); });
-  form.addEventListener('submit', function (event) {
+  function mostrarEstado(mensaje) {
+    estadoEnvio.hidden = false;
+    estadoEnvio.textContent = mensaje;
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (!seleccionado) return;
-    if (!nombre.value.trim()) {
+    if (!seleccionado || enviandoCorreo) return;
+    var invitado = nombre.value.trim();
+    if (!invitado) {
       nombre.setCustomValidity('Ingresá tu nombre o el de tu grupo familiar.');
       nombre.reportValidity();
       return;
     }
     var ahora=new Date(),p=function(x){return String(x).padStart(2,'0')};
     var fh=p(ahora.getDate())+'/'+p(ahora.getMonth()+1)+'/'+ahora.getFullYear()+' '+p(ahora.getHours())+':'+p(ahora.getMinutes());
-    var txt='Confirmación de asistencia\n\nFecha y hora de respuesta: '+fh+'\nInvitado / grupo: '+nombre.value.trim()+'\nCantidad de asistentes: '+cant.value;
-    if(seleccionado.id==='whatsapp')window.open('https://wa.me/'+telefono+'?text='+encodeURIComponent(txt),'_blank','noopener');
-    else location.href='mailto:'+correo+'?subject='+encodeURIComponent('Confirmación: '+nombre.value.trim()+' ('+cant.value+')')+'&body='+encodeURIComponent(txt);
-    document.getElementById('gracias').hidden=false;
+    var txt='Confirmación de asistencia\n\nFecha y hora de respuesta: '+fh+'\nInvitado / grupo: '+invitado+'\nCantidad de asistentes: '+cant.value;
+    if (seleccionado.id === 'whatsapp') {
+      window.open('https://wa.me/'+telefono+'?text='+encodeURIComponent(txt),'_blank','noopener');
+      mostrarEstado(c.mensajeGracias || 'Se abrirá WhatsApp para que envíes tu confirmación.');
+      return;
+    }
+
+    enviandoCorreo = true;
+    enviar.disabled = toggle.disabled = selector.disabled = true;
+    mostrarEstado('Enviando confirmación…');
+    try {
+      var respuesta = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(correo), {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          _subject: 'Confirmación: ' + invitado + ' (' + cant.value + ')',
+          message: txt
+        })
+      });
+      var resultado = await respuesta.json();
+      if (!respuesta.ok || (resultado.success !== true && resultado.success !== 'true')) {
+        throw new Error('FormSubmit no aceptó el envío');
+      }
+      mostrarEstado('¡Gracias! Tu confirmación fue enviada.');
+    } catch (error) {
+      mostrarEstado('No pudimos verificar el envío por correo. Podés reintentar o usar WhatsApp si está disponible.');
+    } finally {
+      enviandoCorreo = false;
+      enviar.disabled = toggle.disabled = selector.disabled = false;
+    }
   });
   var barra=document.querySelector('.barra-rsvp'),btn=document.getElementById('abrir-rsvp');
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){barra.classList.toggle('visible',e[0].boundingClientRect.bottom < 0)}).observe(btn);

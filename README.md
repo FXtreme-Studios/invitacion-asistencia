@@ -64,16 +64,20 @@ El mapa interactivo carga al acercarse a la sección de ubicación. Usa MapLibre
 | `fechaLimite` | Texto informativo que aparece en la portada y en el formulario. El sitio permite abrir y enviar una confirmación después de esa fecha. |
 | `canal` | Canal que aparece seleccionado al iniciar, `"whatsapp"` o `"email"`. Si el preferido está vacío o no es válido, se selecciona el primero disponible. |
 | `whatsapp` | Número internacional como texto con código de país y área. Usá una cadena de dígitos, sin prefijo `+` ni separadores. Para un celular argentino, incluí `549` seguido del código de área sin `0` y del número sin `15`. Una cadena vacía deshabilita el canal. |
-| `email` | Dirección que recibe las respuestas por correo. Una cadena vacía deshabilita el canal. |
+| `email` | Dirección que recibe las respuestas a través de FormSubmit. Es visible en el JSON publicado. Una cadena vacía deshabilita el canal. |
 | `maxAsistentes` | Límite de asistentes por respuesta. Usá un entero positivo. El valor de respaldo es `20`. El formulario arranca en `1`. |
 | `etiquetaNombre`, `ejemploNombre` | Etiqueta y ejemplo del campo para el nombre del invitado o el grupo familiar. |
 | `etiquetaCantidad` | Etiqueta del selector de cantidad de asistentes. |
 | `textoWhatsapp`, `textoEmail` | Rótulos opcionales del botón de envío y del selector. Por defecto dicen «Enviar por WhatsApp» y «Enviar por correo». |
-| `mensajeGracias` | Mensaje que aparece cuando el formulario abre el canal seleccionado. |
+| `mensajeGracias` | Mensaje que aparece cuando el formulario abre WhatsApp. |
 
 Con ambos contactos configurados, el invitado puede cambiar de canal en el formulario. Si hay uno solo, se usa directamente. Si faltan ambos, el formulario muestra un aviso y oculta el envío.
 
-El formulario prepara un mensaje con el nombre, la cantidad y la fecha y hora local del dispositivo del invitado. WhatsApp abre el mensaje con `wa.me` y el correo con `mailto:`. El invitado debe enviarlo desde la aplicación que se abre. Para llevar el registro, consultá los mensajes recibidos en esos canales. La página no almacena respuestas y el mensaje de agradecimiento aparece al abrir el canal, antes de que el invitado envíe el mensaje.
+El formulario prepara un mensaje con el nombre, la cantidad y la fecha y hora local del dispositivo del invitado. WhatsApp abre el mensaje con `wa.me` para que el invitado toque **Enviar**. El canal de correo envía esos mismos datos a FormSubmit desde la página y muestra el resultado del envío.
+
+Para activar un nuevo correo destinatario, publicá la invitación, enviá una confirmación de prueba por **Correo** y abrí el enlace de activación que FormSubmit envía a esa casilla. Después hacé una segunda prueba y verificá que llegue el mensaje con el nombre y la cantidad. Consultá la [documentación de envío desde la página](https://formsubmit.co/ajax-documentation).
+
+El estado anterior a esta integración está en el commit `523a7d8d75f3ad6fe22c2590053c3cf008c85789`.
 
 ### Música
 
@@ -158,7 +162,7 @@ Los valores de esta tabla son los que trae `index.html`. Los valores de `opacida
 
 ## Publicación en GitHub Pages
 
-1. Revisá los datos que querés publicar. Los contactos de `evento.json` son de ejemplo. En el repositorio público, el JSON queda visible con los nombres, los contactos y la ubicación que cargues. Revisá también la música y el valor de `MODO_MUESTRA`.
+1. Revisá los datos que querés publicar. El número de WhatsApp de `evento.json` es de ejemplo. En el repositorio público, el JSON queda visible con los nombres, los contactos y la ubicación que cargues. Revisá también la música y el valor de `MODO_MUESTRA`.
 2. Enviá la rama `main` al remoto configurado con `git push -u origin main`.
 3. En el repositorio, entrá en **Settings → Pages**. En **Build and deployment**, elegí **Deploy from a branch**, seleccioná `main` y `/(root)`, y guardá. Consultá la [guía de publicación desde una rama](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 4. Cuando GitHub indique que la publicación terminó, abrí la URL de **Settings → Pages**. Para este repositorio, la dirección esperada es [https://fxtreme-studios.github.io/invitacion-asistencia/](https://fxtreme-studios.github.io/invitacion-asistencia/).
